@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Odia Calculator",
+    "slug": "odia-calculator",
+    "description": "A bilingual Odia and English calculator app for Android with recent local history.",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f6f2e8"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.arpit.odiacalculator",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#f6f2e8"
+      },
+      "permissions": []
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8460f719-06fd-4ed7-ae28-4eb6c41137e7"
+      }
+    },
+    "owner": "berrylite"
+  }
+}
