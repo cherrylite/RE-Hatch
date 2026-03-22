@@ -13,7 +13,7 @@ const INITIAL_STATE: CalculatorState = {
   lastOperation: null,
 };
 
-const OPERATORS: Operator[] = ["+", "-", "×", "÷"];
+const OPERATORS: Operator[] = ["+", "-", "\u00d7", "\u00f7"];
 
 export function createInitialState(): CalculatorState {
   return { ...INITIAL_STATE, expressionTokens: [] };
@@ -252,7 +252,7 @@ function collapse(values: number[], operator: Operator): number | "INVALID" | "D
     values.push(left - right);
     return left - right;
   }
-  if (operator === "×") {
+  if (operator === "\u00d7") {
     values.push(left * right);
     return left * right;
   }
@@ -264,7 +264,7 @@ function collapse(values: number[], operator: Operator): number | "INVALID" | "D
 }
 
 function precedence(operator: Operator) {
-  return operator === "×" || operator === "÷" ? 2 : 1;
+  return operator === "\u00d7" || operator === "\u00f7" ? 2 : 1;
 }
 
 function extractLastOperation(tokens: string[]): LastOperation | null {

@@ -27,9 +27,9 @@ const HISTORY_LIMIT = 20;
 const keypadRows: Array<Array<{ label: string; type: "digit" | "operator" | "action" | "equals" | "decimal" }>> = [
   [
     { label: "AC", type: "action" },
-    { label: "⌫", type: "action" },
-    { label: "÷", type: "operator" },
-    { label: "×", type: "operator" },
+    { label: "\u232b", type: "action" },
+    { label: "\u00f7", type: "operator" },
+    { label: "\u00d7", type: "operator" },
   ],
   [
     { label: "7", type: "digit" },
@@ -63,12 +63,17 @@ export function OdiaCalculatorApp() {
 
   useEffect(() => {
     async function hydrate() {
-      const [savedLanguage, savedHistory] = await Promise.all([
-        loadLanguagePreference(),
-        loadHistory(),
-      ]);
-      setLanguage(savedLanguage);
-      setHistory(savedHistory.slice(0, HISTORY_LIMIT));
+      try {
+        const [savedLanguage, savedHistory] = await Promise.all([
+          loadLanguagePreference(),
+          loadHistory(),
+        ]);
+        setLanguage(savedLanguage);
+        setHistory(savedHistory.slice(0, HISTORY_LIMIT));
+      } catch {
+        setLanguage("en");
+        setHistory([]);
+      }
     }
 
     void hydrate();
@@ -112,7 +117,7 @@ export function OdiaCalculatorApp() {
       return;
     }
 
-    if (label === "⌫") {
+    if (label === "\u232b") {
       setCalculatorState((current) => backspace(current));
     }
   };

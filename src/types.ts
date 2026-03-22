@@ -1,6 +1,6 @@
 export type Language = "en" | "or";
 
-export type Operator = "+" | "-" | "×" | "÷";
+export type Operator = "+" | "-" | "\u00d7" | "\u00f7";
 
 export type TranslationKey =
   | "appTitle"
