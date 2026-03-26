@@ -29,6 +29,9 @@
         "projectId": "8460f719-06fd-4ed7-ae28-4eb6c41137e7"
       }
     },
-    "owner": "berrylite"
+    "owner": "berrylite",
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }
