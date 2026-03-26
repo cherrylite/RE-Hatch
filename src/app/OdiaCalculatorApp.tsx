@@ -23,6 +23,7 @@ import {
 } from "../utils/calculatorEngine";
 
 const HISTORY_LIMIT = 20;
+const ODIA_DIGITS = ["\u0b66", "\u0b67", "\u0b68", "\u0b69", "\u0b6a", "\u0b6b", "\u0b6c", "\u0b6d", "\u0b6e", "\u0b6f"];
 
 const keypadRows: Array<Array<{ label: string; type: "digit" | "operator" | "action" | "equals" | "decimal" }>> = [
   [
@@ -144,6 +145,8 @@ export function OdiaCalculatorApp() {
       : calculatorState.error === "INVALID"
         ? t.errorInvalid
         : null;
+  const localizedPreview = localizeNumberText(preview || t.readyMessage, language);
+  const localizedDisplayValue = localizeNumberText(calculatorState.displayValue, language);
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
@@ -166,8 +169,8 @@ export function OdiaCalculatorApp() {
           <Text style={styles.sectionLabel}>{t.displayLabel}</Text>
           <Text style={styles.recentBadge}>{t.recentBadge}</Text>
         </View>
-        <Text style={styles.expressionPreview}>{preview || t.readyMessage}</Text>
-        <Text style={styles.displayValue}>{calculatorState.displayValue}</Text>
+        <Text style={styles.expressionPreview}>{localizedPreview}</Text>
+        <Text style={styles.displayValue}>{localizedDisplayValue}</Text>
         {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
       </View>
 
@@ -194,7 +197,7 @@ export function OdiaCalculatorApp() {
                       (key.type === "operator" || key.type === "equals") && styles.emphasisKeyText,
                     ]}
                   >
-                    {key.label}
+                    {localizeKeyLabel(key.label, language)}
                   </Text>
                 </Pressable>
               );
@@ -223,8 +226,8 @@ export function OdiaCalculatorApp() {
           history.length > 0 ? (
             history.map((item) => (
               <Pressable key={item.id} onPress={() => reuseHistoryItem(item)} style={styles.historyItem}>
-                <Text style={styles.historyExpression}>{item.expression}</Text>
-                <Text style={styles.historyResult}>= {item.result}</Text>
+                <Text style={styles.historyExpression}>{localizeNumberText(item.expression, language)}</Text>
+                <Text style={styles.historyResult}>= {localizeNumberText(item.result, language)}</Text>
               </Pressable>
             ))
           ) : (
@@ -234,6 +237,26 @@ export function OdiaCalculatorApp() {
       </View>
     </ScrollView>
   );
+}
+
+function localizeKeyLabel(label: string, language: Language) {
+  if (language !== "or") {
+    return label;
+  }
+
+  if (/^\d$/.test(label)) {
+    return ODIA_DIGITS[Number(label)];
+  }
+
+  return label;
+}
+
+function localizeNumberText(value: string, language: Language) {
+  if (language !== "or") {
+    return value;
+  }
+
+  return value.replace(/\d/g, (digit) => ODIA_DIGITS[Number(digit)]);
 }
 
 const styles = StyleSheet.create({
@@ -272,13 +295,13 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   languageToggle: {
-    backgroundColor: "#ddb892",
+    backgroundColor: "#0f766e",
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 999,
   },
   languageToggleText: {
-    color: "#2b1d0e",
+    color: "#ffffff",
     fontWeight: "700",
   },
   displayCard: {
@@ -295,8 +318,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   recentBadge: {
-    backgroundColor: "#f4d58d",
-    color: "#5a3e1b",
+    backgroundColor: "#dbeafe",
+    color: "#1d4ed8",
     overflow: "hidden",
     paddingHorizontal: 10,
     paddingVertical: 4,
@@ -343,12 +366,12 @@ const styles = StyleSheet.create({
     flex: 2.15,
   },
   operatorKey: {
-    backgroundColor: "#ffe6a7",
-    borderColor: "#f4c95d",
+    backgroundColor: "#0f766e",
+    borderColor: "#0f766e",
   },
   equalsKey: {
-    backgroundColor: "#bc6c25",
-    borderColor: "#bc6c25",
+    backgroundColor: "#1d4ed8",
+    borderColor: "#1d4ed8",
   },
   keyText: {
     fontSize: 26,
@@ -366,10 +389,7 @@ const styles = StyleSheet.create({
     borderColor: "#efe6d8",
   },
   historyHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    gap: 12,
+    gap: 14,
   },
   historyTitle: {
     fontSize: 20,
@@ -381,16 +401,20 @@ const styles = StyleSheet.create({
     color: "#7f6a55",
   },
   historyActions: {
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 8,
+    width: "100%",
   },
   secondaryButton: {
-    backgroundColor: "#f6ede1",
-    borderRadius: 999,
+    backgroundColor: "#e2e8f0",
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 8,
+    minWidth: 120,
   },
   secondaryButtonText: {
-    color: "#5a4634",
+    color: "#1e3a8a",
     fontWeight: "700",
   },
   historyItem: {
